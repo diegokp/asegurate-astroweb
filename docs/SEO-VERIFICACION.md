@@ -1,8 +1,8 @@
 # Verificación SEO (`npm run seo:check`)
 
-Generado el 2026-11-12 sobre `dist` (68 páginas HTML, 61 indexables, 61 URLs en el sitemap).
+Generado el 2026-11-30 sobre `dist` (68 páginas HTML, 61 indexables, 61 URLs en el sitemap).
 
-**Resultado: ✅ PASA** · ✅ 29428 comprobaciones correctas · ⚠️ 91 avisos · ❌ 0 errores
+**Resultado: ✅ PASA** · ✅ 29431 comprobaciones correctas · ⚠️ 91 avisos · ❌ 0 errores
 
 Un **error** es un fallo técnico y hace fallar el build. Un **aviso** es calidad de contenido que decide una persona (longitud de title/description, afirmaciones comerciales) y no lo hace fallar salvo con `--strict`.
 
@@ -17,7 +17,7 @@ Un **error** es un fallo técnico y hace fallar el build. Un **aviso** es calida
 | `BreadcrumbList` en todas las páginas menos la home (`ld.bc`) | 65 |  |  |
 | JSON-LD sin promesas de precio, ahorro o «lo mejor» (`ld.claims`) | 2186 | 2 |  |
 | Cada ramo tiene `Service` con `areaServed` y `provider` (`ld.service`) | 25 |  |  |
-| Enlaces internos que resuelven, sin `.html`/`.php`/`index.html` ni localhost (`links`) | 6247 |  |  |
+| Enlaces internos que resuelven, sin `.html`/`.php`/`index.html` ni localhost (`links`) | 6249 |  |  |
 | `llms.txt` existe y sus enlaces resuelven a páginas indexables (`llms`) | 121 |  |  |
 | Todos los ramos y artículos indexables están en `llms.txt` (`llms.cover`) | 57 |  |  |
 | `meta description` presente (`meta.desc`) | 68 |  |  |
@@ -33,7 +33,7 @@ Un **error** es un fallo técnico y hace fallar el build. Un **aviso** es calida
 | Open Graph y Twitter completos (`og`) | 854 |  |  |
 | `og:image` existe y sus dimensiones y tipo declarados son los reales (`og.img`) | 244 |  |  |
 | `robots.txt` correcto (`robots`) | 5 |  |  |
-| Sitemap coherente con las páginas indexables (`sitemap`) | 398 |  |  |
+| Sitemap coherente con las páginas indexables (`sitemap`) | 399 |  |  |
 
 ## Avisos
 

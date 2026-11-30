@@ -77,16 +77,32 @@ const dataCompanies = [
         alt:"Seguros Aegon"
     },
     {
-        href:"tel:+34900922992",
-        src:"/images/company/asisa.webp",
-        alt:"Seguros Asisa",
-        mov:"900 922 992"
+        href:"https://www.ocaso.es/atencion-cliente/siniestros",
+        src:"/images/company/ocaso.webp",
+        alt:"Seguros Ocaso"
     },
     {
-        href:"tel:+34933041600",
+        src:"/images/company/asisa.webp",
+        alt:"Seguros Asisa",
+        // Fuente: asisa.es/contacto
+        phones:[
+            { label:"Atención al cliente 24 h", numbers:["900 922 992"] }
+        ]
+    },
+    {
+        src:"/images/company/asisa.webp",
+        alt:"Seguros Asisa",
+        // Fuente: asisa.es/preguntas-frecuentes/urgencia-medica
+        phones:[
+            { label:"Urgencias médicas", numbers:["900 900 118", "900 898 856"] }
+        ]
+    },
+    {
         src:"/images/company/previsora.webp",
         alt:"Seguros Previsora",
-        mov:"933 041 600"
+        phones:[
+            { label:"Gestiones administrativas", numbers:["933 041 600"] }
+        ]
     },
     {
         href:"tel:+34961134223",
@@ -105,15 +121,33 @@ const dataCompanies = [
         {
             dataCompanies.map((item, index) => (
               <>
+                {item.phones && (
+                    <li class="multiPhone phoneCard">
+                        <img src={item.src} alt={item.alt}>
+                        {item.phones.map((phone) => (
+                            <p>
+                                <strong>{phone.label}:</strong>{" "}
+                                {phone.numbers.map((number, i) => (
+                                    <>
+                                        {i > 0 && " / "}
+                                        <a class="phoneNumber" href={`tel:+34${number.replaceAll(" ", "")}`}>
+                                            <i class="fa-solid fa-phone"></i> {number}
+                                        </a>
+                                    </>
+                                ))}
+                            </p>
+                        ))}
+                    </li>
+                )}
                 {item.mov && (
-                    <li>
+                    <li class="phoneCard">
                         <a href={item.href} target="_blank">
                             <img src={item.src} alt={item.alt}>
-                            <i class="fa-solid fa-phone"></i> {item.mov}
+                            <span class="phoneNumber"><i class="fa-solid fa-phone"></i> {item.mov}</span>
                         </a>
                     </li>
                 )}
-                {!item.mov && (
+                {!item.mov && !item.phones && (
                     <li>
                         <a href={item.href} target="_blank">
                             <img src={item.src} alt={item.alt}>
@@ -139,7 +173,7 @@ const dataCompanies = [
         display: grid;
         justify-content: center;
         grid-template-columns: repeat(auto-fill, 240px);
-        grid-auto-rows: 140px;
+        grid-auto-rows: minmax(140px, auto);
         gap: 20px;
         padding: 30px 0;
         border-top: 6px solid;
@@ -156,5 +190,35 @@ const dataCompanies = [
     }
     #containAsistance >* img{
         width: 100%;
+    }
+    .multiPhone p{
+        margin: 6px 0;
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+    .multiPhone strong{
+        display: block;
+    }
+    .phoneNumber{
+        white-space: nowrap;
+    }
+    /* Móvil (una columna): los logos son 800×400 con mucho margen blanco;
+       se recorta ese margen para que el teléfono quede pegado a su logo
+       y se separan más las tarjetas entre sí. */
+    @media (max-width: 640px){
+        #containAsistance{
+            row-gap: 36px;
+        }
+        #containAsistance > .phoneCard img{
+            height: 76px;
+            object-fit: cover;
+        }
+        .phoneCard a > .phoneNumber{
+            display: block;
+            margin-top: 4px;
+        }
+        .multiPhone p{
+            margin: 2px 0;
+        }
     }
 </style>
